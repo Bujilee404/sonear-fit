@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "appName": "SONEAR FIT · 索耐尔 24H 智能健身",
+    "formFactor": "WeChat Mini-Program (390x844) + Multi-Viewport Web Acceptance Console",
+    "appType": "24H Smart Fitness Poster Experience + Dual Mall + Gongji Coach Service + Boss AI Operations",
+    "framework": "Modular Web H5 (Vanilla ES Modules + CSS Tokens + 390x844 Isolated Device Frame)",
+    "targetUser": "重庆 7 店 24H 健身会员、索耐尔签约/驻场私教（共纪工作台）、连锁老板与店长（经营与双轨 KPI 中枢）",
+    "coreAction": "还原老板偏爱的纯黑+警示亮黄海报视觉与底部4图标悬浮胶囊栏；补齐24H扫码开门与真约课闭环；将共纪训练交付与企业AI经营无缝融入同一黑黄设计语言",
+    "vibeWords": "黑黄工业海报 (Black-Yellow Poster)、通透大片呼吸感 (Spacious Editorial)、真实留痕与智控 (Verifiable Smart Gym)"
+  },
+  "color": {
+    "dark": {
+      "_rationale": "1:1 提取自索耐尔真实小程序录屏：纯黑 OLED 画布 (#000000) + 索耐尔标志性警示亮黄 (#F6E500) 描边/斜纹/高亮图标 + 深岩灰半透明信息托盘 (#2C2F36) + 悬浮毛玻璃胶囊底栏 (rgba(52,54,60,0.90))。",
+      "bg": "#000000",
+      "surface": "#141518",
+      "surface2": "#202227",
+      "surfaceTray": "rgba(46, 50, 58, 0.90)",
+      "dockBg": "rgba(54, 56, 62, 0.90)",
+      "border": "rgba(255, 255, 255, 0.10)",
+      "borderYellow": "#F6E500",
+      "borderYellowSoft": "rgba(246, 229, 0, 0.38)",
+      "text": "#FFFFFF",
+      "textMuted": "#B5BAC4",
+      "textFaint": "#6E737D",
+      "watermark": "#25272C",
+      "onPrimary": "#000000",
+      "primary": "#F6E500",
+      "primaryHover": "#FFF033",
+      "priceRed": "#D93B3B",
+      "goldBadge": "#C79A63",
+      "accentSelf": "#FFFFFF",
+      "accentCardio": "#38BDF8",
+      "error": "#FF4D5E",
+      "warning": "#F6E500",
+      "success": "#22C55E"
+    },
+    "light": {
+      "_rationale": "保持索耐尔黑黄高反差品牌基因的日间对照令牌。",
+      "bg": "#F4F5F7",
+      "surface": "#FFFFFF",
+      "surface2": "#EAECEF",
+      "surfaceTray": "rgba(28, 30, 35, 0.92)",
+      "dockBg": "rgba(28, 30, 35, 0.94)",
+      "border": "rgba(0, 0, 0, 0.10)",
+      "borderYellow": "#D4C300",
+      "borderYellowSoft": "rgba(212, 195, 0, 0.45)",
+      "text": "#0A0B0D",
+      "textMuted": "#525866",
+      "textFaint": "#8A909E",
+      "watermark": "#E2E5EB",
+      "onPrimary": "#000000",
+      "primary": "#F6E500",
+      "primaryHover": "#E5D400",
+      "priceRed": "#D93B3B",
+      "goldBadge": "#B3834C",
+      "accentSelf": "#111318",
+      "accentCardio": "#0284C7",
+      "error": "#E11D48",
+      "warning": "#D97706",
+      "success": "#16A34A"
+    }
+  },
+  "typography": {
+    "_rationale": "英文大水印 (ACTIVITY / SHOP / COURSE / POWER ZONE) 采用高压缩比工业无衬线 Oswald / Chakra Petch，中文标题与正文采用现代无衬线并保证充裕留白。",
+    "fontWatermark": "'Oswald', 'Chakra Petch', 'Arial Narrow', Impact, sans-serif",
+    "fontDisplay": "'Chakra Petch', 'DIN Alternate', 'PingFang SC', -apple-system, sans-serif",
+    "fontBody": "'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', -apple-system, BlinkMacSystemFont, sans-serif",
+    "scale": {
+      "2xs": "0.6875rem",
+      "xs": "0.75rem",
+      "sm": "0.8125rem",
+      "base": "0.875rem",
+      "md": "1.0625rem",
+      "lg": "1.25rem",
+      "xl": "1.5rem",
+      "2xl": "2rem",
+      "watermark": "2.35rem"
+    }
+  },
+  "spacing": {
+    "s1": "0.25rem",
+    "s2": "0.5rem",
+    "s3": "0.75rem",
+    "s4": "1rem",
+    "s5": "1.25rem",
+    "s6": "1.5rem",
+    "s8": "2rem",
+    "s10": "2.5rem"
+  },
+  "radius": {
+    "xs": "6px",
+    "sm": "10px",
+    "md": "14px",
+    "card": "16px",
+    "xl": "22px",
+    "pill": "9999px"
+  },
+  "shadow": {
+    "card": "0 10px 28px rgba(0, 0, 0, 0.65)",
+    "dock": "0 12px 32px rgba(0, 0, 0, 0.78)",
+    "yellowGlow": "0 4px 18px rgba(246, 229, 0, 0.28)"
+  }
+}

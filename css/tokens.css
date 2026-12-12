@@ -1,0 +1,81 @@
+/* ==========================================================================
+   SONEAR FIT · 索耐尔 24H 智能健身 — Authentic Black-Yellow Design Tokens (v2)
+   1:1 Grounded in 5m13s Real Mini-Program Screen Recording + design-tokens.json
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/chakra-petch-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/chakra-petch-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/oswald-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/oswald-700.woff2') format('woff2');
+}
+
+:root,
+[data-theme="dark"] {
+  --sn-bg: #000000;
+  --sn-bg-elevated: #0D0E10;
+  --sn-surface: #15161A;
+  --sn-surface-2: #1F2127;
+  --sn-surface-offset: #2B2E36;
+  --sn-tray: rgba(45, 49, 57, 0.90);
+  --sn-dock: rgba(54, 56, 62, 0.90);
+
+  --sn-border: rgba(255, 255, 255, 0.10);
+  --sn-border-subtle: rgba(255, 255, 255, 0.06);
+  --sn-yellow: #F6E500;
+  --sn-yellow-hover: #FFF033;
+  --sn-yellow-soft: rgba(246, 229, 0, 0.14);
+  --sn-yellow-line: rgba(246, 229, 0, 0.45);
+
+  --sn-text: #FFFFFF;
+  --sn-text-muted: #B5BAC4;
+  --sn-text-faint: #737882;
+  --sn-watermark: #26282E;
+  --sn-on-yellow: #000000;
+
+  --sn-price-red: #D93B3B;
+  --sn-gold-badge: #C79A63;
+  --sn-self-ring: #FFFFFF;
+  --sn-cardio-ring: #38BDF8;
+  --sn-success: #22C55E;
+  --sn-danger: #FF4D5E;
+
+  --sn-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.72);
+  --sn-shadow-dock: 0 10px 30px rgba(0, 0, 0, 0.85);
+  --sn-glow-yellow: 0 4px 18px rgba(246, 229, 0, 0.26);
+}
+
+:root {
+  --sn-font-watermark: 'Oswald', 'Chakra Petch', 'Arial Narrow', Impact, sans-serif;
+  --sn-font-display: 'Chakra Petch', 'DIN Alternate', 'PingFang SC', -apple-system, sans-serif;
+  --sn-font-body: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --sn-r-xs: 6px;
+  --sn-r-sm: 10px;
+  --sn-r-md: 14px;
+  --sn-r-card: 16px;
+  --sn-r-xl: 22px;
+  --sn-r-pill: 9999px;
+}

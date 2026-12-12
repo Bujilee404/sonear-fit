@@ -1,0 +1,10 @@
+{
+  "name": "sonear-fit-gongji-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SONEAR FIT 索耐尔 24H 智能健身 × 共纪教练交付 × 老板 AI 经营驾驶舱全景可交互网页验收工程",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SONEAR FIT · 索耐尔 24H 智能健身</title>
+  <meta name="description" content="索耐尔 24H 智能健身小程序 × 共纪数字化带训与重庆七店经营中枢交互体验版" />
+  <meta property="og:title" content="SONEAR FIT · 索耐尔 24H 智能健身" />
+  <meta property="og:description" content="24H 智能门禁 · 双商城 · 共纪训练档案 · 重庆七店经营中枢" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpolygon points='16,3 27.5,9.5 27.5,22.5 16,29 4.5,22.5 4.5,9.5' fill='none' stroke='%23F6E500' stroke-width='2.4'/%3E%3Cpath d='M18 8.5L11 17h5.6l-2 6.5L21.6 15H16l2-6.5z' fill='%23F6E500'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #060709;
+      color: #FFFFFF;
+      font-family: var(--sn-font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    body.is-native-1x {
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* Real mobile phone viewport (< 460px): direct 100% edge-to-edge full screen */
+    .mobile-direct-frame {
+      display: none;
+      width: 100vw;
+      height: 100dvh;
+      border: 0;
+      background: #000000;
+    }
+
+    @media (max-width: 459px) {
+      .desktop-mobile-stage,
+      .floating-micro-dock {
+        display: none !important;
+      }
+      .mobile-direct-frame {
+        display: block;
+      }
+    }
+
+    /* Desktop / Split-Screen (>= 460px): Pure Centered 390×844 Standard Mobile Page */
+    .desktop-mobile-stage {
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 12px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(246, 229, 0, 0.055), transparent 44%),
+        #060709;
+    }
+
+    body.is-native-1x .desktop-mobile-stage {
+      height: auto;
+      min-height: 100vh;
+      padding: 18px 12px;
+    }
+
+    .phone-sizer {
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Sleek 8px Titanium Bezel wrapping exact 390×844 iPhone Mini-Program Viewport */
+    .phone-bezel {
+      width: 406px;
+      height: 860px;
+      padding: 8px;
+      border-radius: 44px;
+      background: linear-gradient(155deg, #262930 0%, #0D0E12 52%, #1B1D23 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(246, 229, 0, 0.14);
+      transform-origin: top left;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .phone-screen {
+      width: 390px;
+      height: 844px;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #000000;
+      position: relative;
+    }
+
+    .phone-screen iframe {
+      width: 390px;
+      height: 844px;
+      border: 0;
+      display: block;
+      background: #000000;
+    }
+
+    /* Ultra-Discreet Floating Micro-Pill Dock (Zero width stolen from phone) */
+    .floating-micro-dock {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 86px;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(17, 19, 24, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 60;
+    }
+
+    .micro-dim {
+      font-family: var(--sn-font-display);
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.45);
+      text-align: center;
+      padding: 2px 0 3px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      letter-spacing: 0.03em;
+    }
+
+    .micro-btn {
+      width: 100%;
+      height: 29px;
+      padding: 0 6px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .micro-btn:hover {
+      color: #FFFFFF;
+      border-color: rgba(246, 229, 0, 0.38);
+    }
+
+    .micro-btn.is-active {
+      background: var(--sn-yellow);
+      color: #000000;
+      font-weight: 700;
+    }
+
+    .micro-btn.is-outline-on {
+      border-color: rgba(246, 229, 0, 0.55);
+      color: var(--sn-yellow);
+      background: rgba(246, 229, 0, 0.10);
+    }
+
+    .micro-sep {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      margin: 1px 0;
+    }
+
+    .dual-only {
+      display: none;
+    }
+
+    @media (min-width: 1180px) {
+      .dual-only {
+        display: inline-flex;
+      }
+    }
+
+    /* Ultra-narrow desktop window (460px–639px): compact top pill bar so zero side collision */
+    @media (min-width: 460px) and (max-width: 639px) {
+      .desktop-mobile-stage {
+        padding-top: 48px;
+      }
+      .floating-micro-dock {
+        top: 8px;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        padding: 4px 6px;
+        border-radius: 999px;
+      }
+      .micro-dim, .micro-sep {
+        display: none;
+      }
+      .micro-btn {
+        width: auto;
+        height: 26px;
+        padding: 0 9px;
+        border-radius: 999px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- True Mobile Viewport (< 460px) -->
+  <iframe id="mobile-direct-iframe" class="mobile-direct-frame" src="./mobile.html?role=member" title="SONEAR FIT 索耐尔小程序"></iframe>
+
+  <!-- Standard 390×844 Centered Mobile Page Delivery -->
+  <main class="desktop-mobile-stage" id="device-stage">
+    <div class="phone-sizer" id="sizer-1">
+      <div class="phone-bezel" id="bezel-1">
+        <div class="phone-screen">
+          <iframe id="iframe-1" src="./mobile.html?role=member" title="SONEAR FIT 390×844 标准手机页"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-sizer" id="sizer-2" style="display:none;">
+      <div class="phone-bezel" id="bezel-2">
+        <div class="phone-screen">
+          <iframe id="iframe-2" src="about:blank" title="SONEAR FIT 协同手机页"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Non-intrusive Micro Switcher -->
+  <aside class="floating-micro-dock" aria-label="视角与尺寸切换">
+    <div class="micro-dim" id="dim-readout">390×844</div>
+    <button class="micro-btn is-active" data-set-role="member">会员端</button>
+    <button class="micro-btn" data-set-role="coach">教练端</button>
+    <button class="micro-btn" data-set-role="boss">老板端</button>
+    <div class="micro-sep"></div>
+    <button class="micro-btn" id="btn-scale-mode" title="切换 1:1 真实像素 / 自动适屏">1:1 原寸</button>
+    <button class="micro-btn dual-only" id="btn-dual-mode">双机同屏</button>
+    <button class="micro-btn" id="btn-reset-demo">↺ 重置</button>
+  </aside>
+
+  <script type="module">
+    import { store } from './js/store.js';
+
+    const qs = window.location.search || '?role=member';
+    const initParams = new URLSearchParams(qs);
+    const initRole = initParams.get('role') || 'member';
+
+    const mobileDirect = document.getElementById('mobile-direct-iframe');
+    const iframe1 = document.getElementById('iframe-1');
+    const iframe2 = document.getElementById('iframe-2');
+    const sizer1 = document.getElementById('sizer-1');
+    const bezel1 = document.getElementById('bezel-1');
+    const sizer2 = document.getElementById('sizer-2');
+    const bezel2 = document.getElementById('bezel-2');
+    const btnScale = document.getElementById('btn-scale-mode');
+    const btnDual = document.getElementById('btn-dual-mode');
+    const btnReset = document.getElementById('btn-reset-demo');
+    const dimReadout = document.getElementById('dim-readout');
+
+    mobileDirect.src = './mobile.html' + qs;
+    iframe1.src = './mobile.html' + qs;
+
+    const BASE_W = 406; // 390px screen + 8px*2 bezel
+    const BASE_H = 860; // 844px screen + 8px*2 bezel
+    let forceNative1x = false;
+    let dualActive = false;
+
+    function highlightRole(role) {
+      document.querySelectorAll('[data-set-role]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.setRole === role);
+      });
+    }
+    highlightRole(initRole);
+
+    function fitDevices() {
+      if (window.innerWidth < 460) return;
+
+      const showTwo = dualActive && window.innerWidth >= 1180;
+      sizer2.style.display = showTwo ? 'block' : 'none';
+
+      let scale = 1;
+      if (!forceNative1x) {
+        const topReserve = window.innerWidth < 640 ? 56 : 24;
+        const sideReserve = window.innerWidth >= 640 ? 124 : 24; // reserves clean space for right micro-dock
+        const availH = Math.max(320, window.innerHeight - topReserve);
+        const gap = showTwo ? 24 : 0;
+        const count = showTwo ? 2 : 1;
+        const availWPerPhone = Math.max(240, (window.innerWidth - sideReserve - gap) / count);
+        scale = Math.min(1, availWPerPhone / BASE_W, availH / BASE_H);
+      }
+
+      document.body.classList.toggle('is-native-1x', forceNative1x);
+
+      const sw = Math.round(BASE_W * scale);
+      const sh = Math.round(BASE_H * scale);
+
+      sizer1.style.width = sw + 'px';
+      sizer1.style.height = sh + 'px';
+      bezel1.style.transform = `scale(${scale.toFixed(4)})`;
+
+      if (showTwo) {
+        sizer2.style.width = sw + 'px';
+        sizer2.style.height = sh + 'px';
+        bezel2.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+
+      const is1x = Math.abs(scale - 1) < 0.005;
+      dimReadout.textContent = is1x ? '390×844 1:1' : `390×844`;
+      btnScale.classList.toggle('is-outline-on', forceNative1x || is1x);
+      btnScale.textContent = forceNative1x ? '适屏完整' : '1:1 原寸';
+    }
+
+    window.addEventListener('resize', fitDevices);
+    fitDevices();
+
+    document.querySelectorAll('[data-set-role]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const role = btn.dataset.setRole;
+        highlightRole(role);
+        iframe1.contentWindow?.postMessage({ type: 'SET_ROLE', role }, '*');
+      });
+    });
+
+    btnScale?.addEventListener('click', () => {
+      forceNative1x = !forceNative1x;
+      fitDevices();
+    });
+
+    btnDual?.addEventListener('click', () => {
+      dualActive = !dualActive;
+      btnDual.classList.toggle('is-outline-on', dualActive);
+      btnDual.textContent = dualActive ? '单机视图' : '双机同屏';
+      if (dualActive) {
+        if (!iframe2.src || iframe2.src === 'about:blank') {
+          iframe2.src = './mobile.html?role=coach';
+        }
+        iframe1.contentWindow?.postMessage({ type: 'SET_ROLE', role: 'member', tab: 'sport', sportSub: 'gongji' }, '*');
+        setTimeout(() => {
+          iframe2.contentWindow?.postMessage({ type: 'SET_ROLE', role: 'coach', tab: 'desk' }, '*');
+        }, 220);
+      }
+      fitDevices();
+    });
+
+    btnReset?.addEventListener('click', () => {
+      store.resetDemo();
+      iframe1.contentWindow?.location.reload();
+      if (dualActive && iframe2.src !== 'about:blank') iframe2.contentWindow?.location.reload();
+    });
+
+    window.addEventListener('message', (ev) => {
+      if (ev.data?.type === 'SONEAR_V2_STATE' && ev.source === iframe1.contentWindow) {
+        highlightRole(ev.data.role);
+      }
+    });
+  </script>
+</body>
+</html>
